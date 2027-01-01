@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "profiles": [
+    { "id": "potato", "label": "Potato (Intel HD 4000/4600 · GT 720)", "targetFps": 30, "minFps": 24, "tickRateHz": 64, "preset": "low", "renderScale": 0.65, "maxDpr": 1.0, "shadows": false, "particles": 0.35, "decals": 8, "dynamicRes": true, "gpuMatch": ["hd graphics", "intel(r) hd", "uhd graphics 600", "uhd graphics 605", "gt 710", "gt 720", "gt 730", "radeon r5", "llvmpipe", "swiftshader", "basic render"] },
+    { "id": "low", "label": "Low (iGPU · Entry dGPU)", "targetFps": 60, "minFps": 30, "tickRateHz": 64, "preset": "low", "renderScale": 0.78, "maxDpr": 1.0, "shadows": false, "particles": 0.5, "decals": 16, "dynamicRes": true, "gpuMatch": ["uhd graphics 620", "uhd graphics 630", "iris xe", "vega 3", "vega 8", "gtx 750", "gt 1030", "mx150", "mx250"] },
+    { "id": "medium", "label": "Medium (Mainstream GPU)", "targetFps": 90, "minFps": 45, "tickRateHz": 96, "preset": "medium", "renderScale": 0.92, "maxDpr": 1.5, "shadows": true, "particles": 0.75, "decals": 32, "dynamicRes": true, "gpuMatch": ["gtx 960", "gtx 1050", "gtx 1060", "gtx 1650", "rx 560", "rx 570", "rx 580", "apple m1", "apple m2"] },
+    { "id": "high", "label": "High (Competitive 128 Hz)", "targetFps": 144, "minFps": 60, "tickRateHz": 128, "preset": "high", "renderScale": 1.0, "maxDpr": 2.0, "shadows": true, "particles": 1.0, "decals": 48, "dynamicRes": true, "gpuMatch": ["rtx", "gtx 1070", "gtx 1080", "gtx 1660", "rx 5", "rx 6", "rx 7", "apple m3", "apple m4"] }
+  ],
+  "governor": { "sampleWindow": 45, "degradeP95Ms": 22.0, "upgradeP95Ms": 11.5, "hysteresisMs": 3000, "minRenderScale": 0.5, "maxRenderScale": 1.0, "scaleStep": 0.08, "fallbackNoticeFps": 30 },
+  "tickRateSteps": [64, 96, 128]
+}
