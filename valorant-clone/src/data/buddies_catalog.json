@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "legalTier": "original-metadata-catalog",
+  "socket": { "boneName": "weapon_buddy_socket", "localOffset": [0.048, -0.012, -0.18], "localRotationDeg": [0, 0, 0], "swingDamping": 0.86, "swingStiffness": 18.0, "maxSwingDeg": 32, "gravity": 9.81 },
+  "buddies": [
+    { "id": "none", "name": "None", "rarity": "standard", "color": "#475569", "shape": "none" },
+    { "id": "tactical-cube", "name": "Tactical Cube", "rarity": "select", "color": "#ff4655", "shape": "cube" },
+    { "id": "gold-prism", "name": "Gold Prism", "rarity": "deluxe", "color": "#f59e0b", "shape": "octahedron" },
+    { "id": "cobalt-orb", "name": "Cobalt Orb", "rarity": "select", "color": "#38bdf8", "shape": "sphere" },
+    { "id": "jade-hex", "name": "Jade Hex", "rarity": "premium", "color": "#34d399", "shape": "prism" },
+    { "id": "void-shard", "name": "Void Shard", "rarity": "ultra", "color": "#a78bfa", "shape": "diamond" },
+    { "id": "iron-tag", "name": "Iron Dogtag", "rarity": "standard", "color": "#94a3b8", "shape": "plate" },
+    { "id": "apex-crown", "name": "Apex Emblem", "rarity": "exclusive", "color": "#fb7185", "shape": "crown" }
+  ]
+}
