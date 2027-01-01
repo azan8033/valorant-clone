@@ -1,0 +1,39 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Logs & caches
+*.log
+npm-debug.log*
+.cache/
+.vite/
+.vercel/
+.supabase/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Verification artifacts
+verification/*.png
+verification/report-*.json
+
+# §51 Legal boundary: NEVER commit raw/extracted Riot or donor binary assets
+*.glb
+*.gltf
+*.psk
+*.psa
+*.uasset
+*.uexp
+*.pak
+*.tga
+*.bin
+public/maps/ascent.glb
+public/audio/weapons/*.wav

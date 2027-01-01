@@ -1,0 +1,26 @@
+{
+  "name": "VALOR//CLONE — Tactical 5v5 Shooter",
+  "short_name": "VALOR//CLONE",
+  "description": "Offline-first 5v5 tactical FPS built with Three.js and Vite with adaptive 64–128 Hz simulation and optional Supabase sync.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0b1017",
+  "theme_color": "#0b1017",
+  "categories": ["games", "action"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
