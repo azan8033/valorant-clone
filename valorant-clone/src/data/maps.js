@@ -176,6 +176,7 @@ export function isOpen(map, x, z) {
   return false;
 }
 
+// Merge solid 2 m cells into rectangles (greedy). Deterministic and cheap.
 export function buildMapGeometry(map) {
   const B = map.bounds, S = 2;
   const nx = Math.round((B.x2 - B.x1) / S), nz = Math.round((B.z2 - B.z1) / S);
@@ -201,11 +202,13 @@ export function buildMapGeometry(map) {
       for (let b = 0; b < d; b++) for (let a = 0; a < w; a++) used[(iz + b) * nx + ix + a] = 1;
       const x1 = B.x1 + ix * S, z1 = B.z1 + iz * S;
       const r = hash(ix, iz);
+      // Tall facade near the outside, lower market blocks inside.
       const edge = Math.min(ix, nx - 1 - ix, iz, nz - 1 - iz) / Math.max(1, nx / 2);
       const h = 5.5 + (1 - Math.min(1, edge * 3.2)) * 4.5 + r * 3.2;
       buildings.push({ x1, z1, x2: x1 + w * S, z2: z1 + d * S, w: w * S, d: d * S, h: Math.round(h * 10) / 10, tone: r });
     }
   }
+  // Collision solids: buildings, props, outer wall.
   const solids = [];
   for (const b of buildings) solids.push({ x1: b.x1, z1: b.z1, x2: b.x2, z2: b.z2, y1: 0, y2: b.h, kind: 'building' });
   for (const p of map.props) solids.push({ x1: p.x - p.w / 2, z1: p.z - p.d / 2, x2: p.x + p.w / 2, z2: p.z + p.d / 2, y1: 0, y2: p.h, kind: 'prop' });

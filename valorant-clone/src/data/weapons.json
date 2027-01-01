@@ -1,0 +1,154 @@
+{
+  "knife": {
+    "name": "Tactical Knife", "category": "Melee", "price": 0, "fireRate": 1.5, "mag": 0, "reserve": 0,
+    "reloadTime": 0, "pellets": 1, "damages": { "head": 50, "body": 50, "legs": 50 }, "wallPen": "Low",
+    "speed": 6.73, "auto": false, "adsZoom": 1, "adsTime": 0.1, "equipTime": 0.25,
+    "baseSpread": 0, "moveSpread": 0, "airSpread": 0, "bloom": 0, "maxSpread": 0, "recoveryDelay": 0, "spreadRecovery": 0,
+    "recoil": { "vKick": 0, "hKick": 0, "recoveryDelay": 0.2, "recoveryRate": 10, "protectedBullets": 1, "flipChance": 0 },
+    "melee": { "light": 50, "heavy": 75, "head": 50, "rate": 1.5, "range": 1.8 }
+  },
+  "spike": {
+    "name": "Spike", "category": "Objective", "price": 0, "fireRate": 0, "mag": 0, "reserve": 0,
+    "speed": 6.73, "auto": false, "adsZoom": 1, "adsTime": 0.1, "equipTime": 0.2
+  },
+  "classic": {
+    "name": "Classic", "category": "Sidearm", "price": 0, "fireRate": 6.75, "mag": 12, "reserve": 36,
+    "auto": false, "reloadTime": 1.75, "pellets": 1, "wallPen": "Low", "speed": 5.73,
+    "damages": { "head": 78, "body": 26, "legs": 22 },
+    "falloff": { "ranges": [30], "dmg": [{ "head": 78, "body": 26, "legs": 22 }, { "head": 66, "body": 22, "legs": 18 }] },
+    "adsZoom": 1.15, "adsTime": 0.14, "equipTime": 0.3,
+    "baseSpread": 0.25, "moveSpread": 2.6, "airSpread": 3.2, "bloom": 0.55, "maxSpread": 2.6, "recoveryDelay": 0.2, "spreadRecovery": 3.2,
+    "recoil": { "vKick": 0.55, "hKick": 0.22, "recoveryDelay": 0.18, "recoveryRate": 7, "protectedBullets": 2, "flipChance": 0.1 }
+  },
+  "shorty": {
+    "name": "Shorty", "category": "Shotgun", "price": 300, "fireRate": 3, "mag": 2, "reserve": 8,
+    "auto": false, "reloadTime": 1.75, "pellets": 5, "wallPen": "Low", "speed": 5.4,
+    "damages": { "head": 22, "body": 11, "legs": 9 },
+    "falloff": { "ranges": [9, 15], "dmg": [{ "head": 22, "body": 11, "legs": 9 }, { "head": 12, "body": 6, "legs": 5 }, { "head": 8, "body": 4, "legs": 3 }] },
+    "adsZoom": 1.1, "adsTime": 0.14, "equipTime": 0.3,
+    "baseSpread": 2.4, "moveSpread": 0.5, "airSpread": 1.6, "bloom": 0.9, "maxSpread": 4.5, "recoveryDelay": 0.25, "spreadRecovery": 4,
+    "recoil": { "vKick": 1.3, "hKick": 0.4, "recoveryDelay": 0.2, "recoveryRate": 7, "protectedBullets": 2, "flipChance": 0.1 }
+  },
+  "frenzy": {
+    "name": "Frenzy", "category": "Sidearm", "price": 450, "fireRate": 10, "mag": 15, "reserve": 45,
+    "auto": true, "reloadTime": 1.5, "pellets": 1, "wallPen": "Low", "speed": 5.73,
+    "damages": { "head": 78, "body": 26, "legs": 22 },
+    "falloff": { "ranges": [20], "dmg": [{ "head": 78, "body": 26, "legs": 22 }, { "head": 63, "body": 21, "legs": 17 }] },
+    "adsZoom": 1.15, "adsTime": 0.14, "equipTime": 0.3,
+    "baseSpread": 0.45, "moveSpread": 2.4, "airSpread": 3.5, "bloom": 0.5, "maxSpread": 3.4, "recoveryDelay": 0.18, "spreadRecovery": 4,
+    "recoil": { "vKick": 0.42, "hKick": 0.24, "recoveryDelay": 0.16, "recoveryRate": 8, "protectedBullets": 3, "flipChance": 0.1 }
+  },
+  "ghost": {
+    "name": "Ghost", "category": "Sidearm", "price": 500, "fireRate": 6.75, "mag": 13, "reserve": 39,
+    "auto": false, "reloadTime": 1.5, "pellets": 1, "wallPen": "Medium", "speed": 5.73,
+    "damages": { "head": 105, "body": 30, "legs": 25 },
+    "falloff": { "ranges": [30], "dmg": [{ "head": 105, "body": 30, "legs": 25 }, { "head": 88, "body": 25, "legs": 21 }] },
+    "adsZoom": 1.15, "adsTime": 0.14, "equipTime": 0.3,
+    "baseSpread": 0.2, "moveSpread": 2.2, "airSpread": 3, "bloom": 0.5, "maxSpread": 2.4, "recoveryDelay": 0.2, "spreadRecovery": 3.4,
+    "recoil": { "vKick": 0.5, "hKick": 0.18, "recoveryDelay": 0.18, "recoveryRate": 8, "protectedBullets": 2, "flipChance": 0.1 }
+  },
+  "sheriff": {
+    "name": "Sheriff", "category": "Sidearm", "price": 800, "fireRate": 4, "mag": 6, "reserve": 24,
+    "auto": false, "reloadTime": 2.25, "pellets": 1, "wallPen": "High", "speed": 5.73,
+    "damages": { "head": 159, "body": 55, "legs": 46 },
+    "falloff": { "ranges": [30], "dmg": [{ "head": 159, "body": 55, "legs": 46 }, { "head": 145, "body": 50, "legs": 42 }] },
+    "adsZoom": 1.15, "adsTime": 0.16, "equipTime": 0.35,
+    "baseSpread": 0.1, "moveSpread": 3.4, "airSpread": 4.2, "bloom": 1.1, "maxSpread": 3.2, "recoveryDelay": 0.3, "spreadRecovery": 3.2,
+    "recoil": { "vKick": 1.9, "hKick": 0.45, "recoveryDelay": 0.24, "recoveryRate": 7, "protectedBullets": 1, "flipChance": 0.1 }
+  },
+  "stinger": {
+    "name": "Stinger", "category": "SMG", "price": 1100, "fireRate": 16, "mag": 20, "reserve": 60,
+    "auto": true, "reloadTime": 2.25, "pellets": 1, "wallPen": "Low", "speed": 5.4,
+    "damages": { "head": 67, "body": 27, "legs": 22 },
+    "falloff": { "ranges": [20], "dmg": [{ "head": 67, "body": 27, "legs": 22 }, { "head": 62, "body": 25, "legs": 20 }] },
+    "adsZoom": 1.25, "adsTime": 0.16, "equipTime": 0.35,
+    "baseSpread": 0.4, "moveSpread": 1.6, "airSpread": 2.8, "bloom": 0.42, "maxSpread": 2.7, "recoveryDelay": 0.2, "spreadRecovery": 4.2,
+    "recoil": { "vKick": 0.28, "hKick": 0.16, "recoveryDelay": 0.18, "recoveryRate": 8, "protectedBullets": 4, "flipChance": 0.1 }
+  },
+  "spectre": {
+    "name": "Spectre", "category": "SMG", "price": 1600, "fireRate": 13.33, "mag": 30, "reserve": 90,
+    "auto": true, "reloadTime": 2.5, "pellets": 1, "wallPen": "Low", "speed": 5.4,
+    "damages": { "head": 78, "body": 26, "legs": 22 },
+    "falloff": { "ranges": [15, 30], "dmg": [{ "head": 78, "body": 26, "legs": 22 }, { "head": 66, "body": 22, "legs": 18 }, { "head": 60, "body": 20, "legs": 16 }] },
+    "adsZoom": 1.25, "adsTime": 0.16, "equipTime": 0.35,
+    "baseSpread": 0.25, "moveSpread": 1.3, "airSpread": 2.6, "bloom": 0.34, "maxSpread": 2.3, "recoveryDelay": 0.2, "spreadRecovery": 4.2,
+    "recoil": { "vKick": 0.24, "hKick": 0.13, "recoveryDelay": 0.18, "recoveryRate": 9, "protectedBullets": 4, "flipChance": 0.1 }
+  },
+  "bucky": {
+    "name": "Bucky", "category": "Shotgun", "price": 850, "fireRate": 1.1, "mag": 5, "reserve": 10,
+    "auto": false, "reloadTime": 2.5, "pellets": 5, "wallPen": "Low", "speed": 5.4,
+    "damages": { "head": 34, "body": 17, "legs": 14 },
+    "falloff": { "ranges": [8, 12], "dmg": [{ "head": 34, "body": 17, "legs": 14 }, { "head": 25, "body": 12, "legs": 10 }, { "head": 20, "body": 10, "legs": 7 }] },
+    "adsZoom": 1.1, "adsTime": 0.16, "equipTime": 0.35,
+    "baseSpread": 2.0, "moveSpread": 0.6, "airSpread": 2.0, "bloom": 1.0, "maxSpread": 4.2, "recoveryDelay": 0.3, "spreadRecovery": 4,
+    "recoil": { "vKick": 1.5, "hKick": 0.5, "recoveryDelay": 0.25, "recoveryRate": 7, "protectedBullets": 1, "flipChance": 0.1 }
+  },
+  "judge": {
+    "name": "Judge", "category": "Shotgun", "price": 1850, "fireRate": 3.5, "mag": 5, "reserve": 15,
+    "auto": true, "reloadTime": 2.2, "pellets": 12, "wallPen": "Low", "speed": 5.4,
+    "damages": { "head": 34, "body": 17, "legs": 14 },
+    "falloff": { "ranges": [10, 15], "dmg": [{ "head": 34, "body": 17, "legs": 14 }, { "head": 25, "body": 12, "legs": 10 }, { "head": 20, "body": 10, "legs": 7 }] },
+    "adsZoom": 1.1, "adsTime": 0.16, "equipTime": 0.35,
+    "baseSpread": 1.8, "moveSpread": 0.6, "airSpread": 2.0, "bloom": 1.0, "maxSpread": 4.2, "recoveryDelay": 0.3, "spreadRecovery": 4,
+    "recoil": { "vKick": 1.1, "hKick": 0.36, "recoveryDelay": 0.22, "recoveryRate": 7, "protectedBullets": 2, "flipChance": 0.1 }
+  },
+  "bulldog": {
+    "name": "Bulldog", "category": "Rifle", "price": 2050, "fireRate": 10, "mag": 24, "reserve": 72,
+    "auto": true, "reloadTime": 2.5, "pellets": 1, "wallPen": "Medium", "speed": 5.4,
+    "damages": { "head": 115, "body": 35, "legs": 29 },
+    "falloff": { "ranges": [50], "dmg": [{ "head": 115, "body": 35, "legs": 29 }, { "head": 115, "body": 35, "legs": 29 }] },
+    "adsZoom": 1.25, "adsTime": 0.18, "equipTime": 0.4,
+    "baseSpread": 0.18, "moveSpread": 1.6, "airSpread": 3.0, "bloom": 0.2, "maxSpread": 1.9, "recoveryDelay": 0.24, "spreadRecovery": 5,
+    "recoil": { "vKick": 0.3, "hKick": 0.12, "recoveryDelay": 0.2, "recoveryRate": 10, "protectedBullets": 5, "flipChance": 0.1 }
+  },
+  "guardian": {
+    "name": "Guardian", "category": "Rifle", "price": 2250, "fireRate": 5.25, "mag": 12, "reserve": 36,
+    "auto": false, "reloadTime": 2.5, "pellets": 1, "wallPen": "High", "speed": 5.4,
+    "damages": { "head": 195, "body": 65, "legs": 48 },
+    "adsZoom": 1.5, "adsTime": 0.2, "equipTime": 0.4,
+    "baseSpread": 0.08, "moveSpread": 2.4, "airSpread": 3.6, "bloom": 0.9, "maxSpread": 2.6, "recoveryDelay": 0.3, "spreadRecovery": 4.5,
+    "recoil": { "vKick": 1.25, "hKick": 0.28, "recoveryDelay": 0.22, "recoveryRate": 8, "protectedBullets": 1, "flipChance": 0.1 }
+  },
+  "phantom": {
+    "name": "Phantom", "category": "Rifle", "price": 2900, "fireRate": 11, "mag": 30, "reserve": 60,
+    "auto": true, "reloadTime": 2.5, "pellets": 1, "wallPen": "Medium", "speed": 5.4,
+    "damages": { "head": 156, "body": 39, "legs": 33 },
+    "falloff": { "ranges": [15, 30], "dmg": [{ "head": 156, "body": 39, "legs": 33 }, { "head": 140, "body": 35, "legs": 29 }, { "head": 124, "body": 31, "legs": 26 }] },
+    "adsZoom": 1.25, "adsTime": 0.18, "equipTime": 0.4,
+    "baseSpread": 0.12, "moveSpread": 1.5, "airSpread": 2.8, "bloom": 0.17, "maxSpread": 1.75, "recoveryDelay": 0.24, "spreadRecovery": 5.2,
+    "recoil": { "vKick": 0.26, "hKick": 0.11, "recoveryDelay": 0.2, "recoveryRate": 10, "protectedBullets": 8, "flipChance": 0.1 }
+  },
+  "vandal": {
+    "name": "Vandal", "category": "Rifle", "price": 2900, "fireRate": 9.75, "mag": 25, "reserve": 75,
+    "auto": true, "reloadTime": 2.5, "pellets": 1, "wallPen": "Medium", "speed": 5.4,
+    "damages": { "head": 160, "body": 40, "legs": 34 },
+    "adsZoom": 1.25, "adsTime": 0.18, "equipTime": 0.4,
+    "baseSpread": 0.12, "moveSpread": 1.6, "airSpread": 3.0, "bloom": 0.2, "maxSpread": 2.0, "recoveryDelay": 0.24, "spreadRecovery": 5,
+    "recoil": { "vKick": 0.34, "hKick": 0.15, "recoveryDelay": 0.2, "recoveryRate": 9.5, "protectedBullets": 6, "flipChance": 0.1 }
+  },
+  "marshal": {
+    "name": "Marshal", "category": "Sniper", "price": 950, "fireRate": 1.5, "mag": 5, "reserve": 15,
+    "auto": false, "reloadTime": 2.5, "pellets": 1, "wallPen": "High", "speed": 5.4,
+    "damages": { "head": 202, "body": 101, "legs": 85 },
+    "falloff": { "ranges": [50], "dmg": [{ "head": 202, "body": 101, "legs": 85 }, { "head": 202, "body": 101, "legs": 85 }] },
+    "adsZoom": 2.0, "adsTime": 0.22, "equipTime": 0.45, "scope": true,
+    "baseSpread": 0.02, "moveSpread": 3.6, "airSpread": 4.5, "bloom": 1.0, "maxSpread": 2.4, "recoveryDelay": 0.35, "spreadRecovery": 4,
+    "recoil": { "vKick": 1.8, "hKick": 0.35, "recoveryDelay": 0.25, "recoveryRate": 7, "protectedBullets": 1, "flipChance": 0.1 }
+  },
+  "operator": {
+    "name": "Operator", "category": "Sniper", "price": 4700, "fireRate": 0.6, "mag": 5, "reserve": 10,
+    "auto": false, "reloadTime": 3.7, "pellets": 1, "wallPen": "High", "speed": 5.4,
+    "damages": { "head": 255, "body": 150, "legs": 127 },
+    "adsZoom": 2.5, "adsTime": 0.3, "equipTime": 0.5, "scope": true,
+    "baseSpread": 0.02, "moveSpread": 4.5, "airSpread": 6.0, "bloom": 1.6, "maxSpread": 3.0, "recoveryDelay": 0.45, "spreadRecovery": 4,
+    "recoil": { "vKick": 3.0, "hKick": 0.5, "recoveryDelay": 0.3, "recoveryRate": 6, "protectedBullets": 1, "flipChance": 0.1 }
+  },
+  "warden": {
+    "name": "Warden", "category": "Rifle", "price": 3300, "fireRate": 7, "mag": 18, "reserve": 54,
+    "auto": true, "reloadTime": 2.75, "pellets": 1, "wallPen": "High", "speed": 5.4,
+    "damages": { "head": 200, "body": 50, "legs": 42 },
+    "adsZoom": 1.25, "adsTime": 0.2, "equipTime": 0.42,
+    "baseSpread": 0.1, "moveSpread": 1.8, "airSpread": 3.2, "bloom": 0.34, "maxSpread": 2.3, "recoveryDelay": 0.25, "spreadRecovery": 5,
+    "recoil": { "vKick": 0.55, "hKick": 0.2, "recoveryDelay": 0.22, "recoveryRate": 9, "protectedBullets": 5, "flipChance": 0.1 }
+  }
+}

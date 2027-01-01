@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1017" />
+  <meta name="description" content="Offline-first 5v5 tactical shooter. Three.js + Vite PWA with optional Supabase cloud sync." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>VALOR//CLONE — Offline 5v5 Tactical Shooter</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="menu-bg"></canvas>
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <div id="ui">
+    <!-- ============================== MAIN MENU ============================== -->
+    <section id="screen-menu" class="screen active menu-screen">
+      <div class="menu-shade"></div>
+      <header class="menu-top">
+        <div class="brand"><span class="brand-mark">V</span><div><b>VALOR<span>//</span>CLONE</b><small>OFFLINE TACTICAL 5v5</small></div></div>
+        <nav class="menu-topnav">
+          <button class="chip" data-go="profile" id="menu-profile-chip"><span class="chip-rank" id="chip-rank">GOLD I</span><span id="chip-name">Player</span><span class="chip-lvl" id="chip-level">LV 1</span></button>
+        </nav>
+      </header>
+      <div class="menu-hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> TACTICAL SHOOTER · 5V5 · 128 TICK SIMULATION</div>
+          <h1>PLAY THE<br/><em>OBJECTIVE.</em></h1>
+          <p class="hero-sub">Plant the Spike. Hold your angle. Win the round. A complete offline tactical FPS with real recoil, economy, agents, and six-tiers of bot skill.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-xl" id="btn-play">PLAY 5V5 <span class="arrow">→</span></button>
+            <button class="btn btn-ghost" id="btn-range">THE RANGE</button>
+          </div>
+          <div class="hero-meta" id="hero-meta">15 maps of intel? No — 3 handcrafted maps · 11 modes · 16 weapons · 4 agents</div>
+        </div>
+        <aside class="menu-side">
+          <div class="side-card profile-card" id="menu-profile-card"></div>
+          <div class="side-row">
+            <button class="mini-card" data-go="settings"><b>SETTINGS</b><span>Sensitivity · Crosshair · Graphics</span></button>
+            <button class="mini-card" data-go="profile"><b>PROFILE</b><span>Rank · Stats · Cosmetics</span></button>
+          </div>
+          <button class="mini-card wide" id="btn-howto"><b>FIELD MANUAL</b><span>Controls, economy and ability quick reference</span></button>
+        </aside>
+      </div>
+      <footer class="menu-foot"><span>ORIGINAL FAN-MADE BUILD</span><span>·</span><span>NO ONLINE SERVICES · OFFLINE SIMULATION</span><span>·</span><span>v1.0</span></footer>
+    </section>
+
+    <!-- ============================== MODE SELECT ============================== -->
+    <section id="screen-mode" class="screen flow-screen">
+      <div class="flow-head"><button class="btn btn-small btn-ghost back-btn" data-back="menu">← BACK</button><div><small>STEP 1 / 4</small><h2>SELECT MODE</h2></div><div class="flow-spacer"></div><div class="flow-brand">VALOR//CLONE</div></div>
+      <div class="flow-body"><div id="mode-grid" class="mode-grid"></div></div>
+    </section>
+
+    <!-- ============================== MAP SELECT ============================== -->
+    <section id="screen-map" class="screen flow-screen">
+      <div class="flow-head"><button class="btn btn-small btn-ghost" data-back="mode">← BACK</button><div><small>STEP 2 / 4</small><h2>SELECT MAP</h2></div><div class="flow-spacer"></div><div class="flow-mode-label" id="map-mode-label"></div></div>
+      <div class="flow-body"><div id="map-grid" class="map-grid"></div></div>
+    </section>
+
+    <!-- ============================== DIFFICULTY SELECT ============================== -->
+    <section id="screen-difficulty" class="screen flow-screen">
+      <div class="flow-head"><button class="btn btn-small btn-ghost" data-back="map">← BACK</button><div><small>STEP 3 / 4</small><h2>BOT DIFFICULTY</h2></div><div class="flow-spacer"></div><div class="flow-mode-label" id="diff-mode-label"></div></div>
+      <div class="flow-body"><div id="diff-grid" class="diff-grid"></div><div class="diff-note">Hard anchor tiers. No interpolation unless you pick Custom Match and set a continuous skill value. Bots never see through walls.</div></div>
+    </section>
+
+    <!-- ============================== CUSTOM MATCH ============================== -->
+    <section id="screen-custom" class="screen flow-screen">
+      <div class="flow-head"><button class="btn btn-small btn-ghost" data-back="map">← BACK</button><div><small>STEP 3 / 4</small><h2>CUSTOM MATCH</h2></div><div class="flow-spacer"></div><div class="flow-mode-label" id="custom-map-label"></div></div>
+      <div class="flow-body"><div class="custom-grid">
+        <div class="custom-col">
+          <label>SIDE <select id="cu-side"><option value="attack">Attack (plant the Spike)</option><option value="defense">Defense (stop the plant)</option></select></label>
+          <label>BOT DIFFICULTY <select id="cu-diff"></select></label>
+          <label>BOTS PER TEAM <input id="cu-bots" type="number" min="1" max="5" step="1" value="5" /></label>
+          <label>ROUND COUNT <input id="cu-rounds" type="number" min="1" max="31" step="2" value="25" /></label>
+        </div>
+        <div class="custom-col">
+          <label>ECONOMY MULTIPLIER <input id="cu-econ" type="number" min="0.25" max="3" step="0.25" value="1" /></label>
+          <label>ABILITY CHARGE MULTIPLIER <input id="cu-abil" type="number" min="1" max="3" step="1" value="1" /></label>
+          <label>SPIKE TIMER (s) <input id="cu-spike" type="number" min="20" max="90" step="1" value="45" /></label>
+          <label>BUY PHASE (s) <input id="cu-buy" type="number" min="0" max="30" step="1" value="15" /></label>
+        </div>
+        <div class="custom-col">
+          <label>ROUND TIMER (s) <input id="cu-roundtimer" type="number" min="30" max="180" step="5" value="100" /></label>
+          <label>TIME LIMIT (s, 0 = off) <input id="cu-timelimit" type="number" min="0" max="3600" step="60" value="0" /></label>
+          <label class="check"><input id="cu-econ-on" type="checkbox" checked /> ECONOMY ENABLED</label>
+          <label class="check"><input id="cu-spike-on" type="checkbox" checked /> SPIKE ENABLED</label>
+          <label class="check"><input id="cu-shields" type="checkbox" /> NO SHIELDS</label>
+          <div id="cu-error" class="form-error"></div>
+        </div>
+      </div></div>
+      <div class="flow-foot"><button class="btn btn-primary btn-xl" id="cu-continue">CONTINUE TO AGENT →</button></div>
+    </section>
+
+    <!-- ============================== AGENT SELECT ============================== -->
+    <section id="screen-agent" class="screen flow-screen">
+      <div class="flow-head"><button class="btn btn-small btn-ghost" id="agent-back">← BACK</button><div><small>STEP 4 / 4</small><h2>SELECT AGENT</h2></div><div class="flow-spacer"></div><div class="flow-mode-label" id="agent-flow-label"></div></div>
+      <div class="flow-body"><div id="agent-grid" class="agent-grid"></div>
+        <div class="agent-foot"><div id="agent-kit" class="agent-kit"></div><button class="btn btn-primary btn-xl" id="btn-lockin">LOCK IN & DEPLOY <span class="arrow">→</span></button></div>
+      </div>
+    </section>
+
+    <!-- ============================== SETTINGS ============================== -->
+    <section id="screen-settings" class="screen flow-screen">
+      <div class="flow-head"><button class="btn btn-small btn-ghost" id="settings-back">← BACK</button><div><small>CONFIGURATION</small><h2>SETTINGS</h2></div><div class="flow-spacer"></div><div class="flow-brand">APPLIES INSTANTLY</div></div>
+      <div class="flow-body settings-body">
+        <div class="settings-tabs" id="settings-tabs">
+          <button data-tab="controls" class="active">CONTROLS</button><button data-tab="crosshair">CROSSHAIR</button><button data-tab="graphics">GRAPHICS</button><button data-tab="audio">AUDIO</button><button data-tab="access">ACCESSIBILITY</button><button data-tab="keys">KEY BINDS</button>
+        </div>
+        <div class="settings-panel" id="settings-panel"></div>
+      </div>
+    </section>
+
+    <!-- ============================== PROFILE ============================== -->
+    <section id="screen-profile" class="screen flow-screen">
+      <div class="flow-head"><button class="btn btn-small btn-ghost" data-back="menu">← BACK</button><div><small>OPERATOR FILE</small><h2>PROFILE</h2></div><div class="flow-spacer"></div><div class="flow-brand">PROGRESS SAVES LOCALLY</div></div>
+      <div class="flow-body profile-body" id="profile-body"></div>
+    </section>
+
+    <!-- ============================== HOW TO PLAY ============================== -->
+    <section id="screen-howto" class="screen flow-screen">
+      <div class="flow-head"><button class="btn btn-small btn-ghost" data-back="menu">← BACK</button><div><small>FIELD MANUAL</small><h2>HOW TO PLAY</h2></div><div class="flow-spacer"></div><div class="flow-brand">VALOR//CLONE</div></div>
+      <div class="flow-body manual-body">
+        <div class="manual-grid">
+          <div class="manual-card"><h3>MOVE</h3><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Space</kbd> jump · <kbd>Ctrl</kbd> crouch · <kbd>Shift</kbd> walk (silent). Weapon speed caps: rifle 5.40, pistol 5.73, knife/Spike 6.73 m/s.</p><p>Release keys to decelerate: <code>v(t) = A·e^(−3.3t) − 28.6t</code>. Below 27.5 % of your weapon's run speed the accuracy bar turns yellow and the first shot is perfectly accurate.</p></div>
+          <div class="manual-card"><h3>SHOOT</h3><p><kbd>LMB</kbd> fire · <kbd>RMB</kbd> aim · <kbd>R</kbd> reload · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> primary / sidearm / knife · <kbd>G</kbd> drop or pick up · <kbd>I</kbd> inspect (knife toggles stance).</p><p>Headshots use real per-zone damage (Vandal 160 at any range). Vandal holds its horizontal spray direction for 6 bullets, Phantom for 8; after that each bullet has a 10 % chance to flip.</p></div>
+          <div class="manual-card"><h3>SPIKE</h3><p>Attackers: hold <kbd>4</kbd> inside a glowing site for 4.0 s to plant. Defenders: hold <kbd>4</kbd> next to the planted Spike for 7.0 s to defuse. A half defuse (3.5 s) is saved if you cancel.</p><p>Countdown beeps: 1/s for 25 s, 2/s to 35 s, 4/s to 40 s, 8/s for the last 5 s. The Spike turns red while someone is defusing.</p></div>
+          <div class="manual-card"><h3>AGENTS</h3><p><kbd>Q</kbd> <kbd>E</kbd> <kbd>C</kbd> basic / signature / basic abilities · <kbd>X</kbd> ultimate at 7 points. Controller <kbd>E</kbd> opens a top-down placement map.</p><p>Earn ultimate points with kills, plants, defuses and gold orbs on the map.</p></div>
+          <div class="manual-card"><h3>ECONOMY</h3><p>Start $800 · round win $3,000 · loss $1,900 → $2,400 → $2,900 · kill $200 · plant $300 (all attackers) · cap $9,000. Press <kbd>B</kbd> in the buy phase. Heavy Shields ($1,000) absorb 66 % of each hit until 50 armor is spent.</p></div>
+          <div class="manual-card"><h3>ROUNDS</h3><p>First to 13. Sides swap after round 12. 12–12 goes to overtime with $5,000 and a two-round lead needed. Hold <kbd>Tab</kbd> for the scoreboard. <kbd>Esc</kbd> pauses the simulation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== LOADING ============================== -->
+    <div id="loading" class="loading hidden"><div class="loading-box"><div class="loading-logo">VALOR<span>//</span>CLONE</div><div class="loading-bar"><i></i></div><div class="loading-text" id="loading-text">DEPLOYING...</div></div></div>
+
+    <!-- ============================== HUD ============================== -->
+    <div id="hud" class="hud hidden">
+      <div id="flash-overlay" class="fx-overlay"></div>
+      <div id="nearsight-overlay" class="fx-overlay"></div>
+      <div id="hurt-overlay" class="fx-overlay"></div>
+      <div id="scope-overlay"><div class="scope-hole"></div><div class="scope-line h"></div><div class="scope-line v"></div></div>
+
+      <div class="hud-top-left">
+        <div class="minimap-frame"><canvas id="minimap" width="460" height="460"></canvas><div class="minimap-label" id="callout-label">MID</div><div class="minimap-mode" id="minimap-mode">UNRATED</div></div>
+        <div class="fps-panel" id="fps-panel"></div>
+      </div>
+
+      <div class="hud-top-center">
+        <div class="scorebar">
+          <div class="team-block ally"><span class="team-name" id="team-home-name">ALLIES · ATTACK</span><b id="score-home">0</b></div>
+          <div class="round-block"><div class="round-num" id="round-label">ROUND 1</div><div class="round-timer" id="round-timer">0:15</div><div class="round-phase" id="round-phase">BUY PHASE</div></div>
+          <div class="team-block enemy"><b id="score-away">0</b><span class="team-name" id="team-away-name">ENEMIES · DEFENSE</span></div>
+        </div>
+        <div id="spike-banner" class="spike-banner hidden">SPIKE PLANTED · SITE <b id="spike-site">A</b> · <span id="spike-banner-time">45</span></div>
+      </div>
+
+      <div class="hud-top-right"><div id="killfeed" class="killfeed"></div><div id="assist-banner" class="assist-banner"></div></div>
+
+      <div class="hud-center">
+        <div id="crosshair" class="crosshair"><i class="ch t"></i><i class="ch b"></i><i class="ch l"></i><i class="ch r"></i><i class="ch dot"></i></div>
+        <div id="hitmarker" class="hitmarker"><i></i><i></i><i></i><i></i></div>
+        <div id="damage-ring" class="damage-ring"><i></i></div>
+        <div id="damage-numbers" class="damage-numbers"></div>
+        <div id="center-prompt" class="center-prompt"></div>
+        <div id="round-banner" class="round-banner"><b id="round-banner-title">ROUND WON</b><span id="round-banner-sub"></span></div>
+        <div id="acc-wrap" class="acc-wrap"><span>ACCURACY</span><div class="acc-bar"><i id="acc-fill"></i></div><b id="acc-text">100%</b></div>
+      </div>
+
+      <div class="hud-bottom-left">
+        <div class="vital-block">
+          <div class="vital-row"><span class="vital-label">HEALTH</span><b id="hp-num">100</b></div><div class="vital-bar hp"><i id="hp-bar"></i></div>
+          <div class="vital-row small"><span class="vital-label">ARMOR</span><b id="armor-num">0</b><span id="shield-name" class="shield-name">NO SHIELD</span></div><div class="vital-bar armor"><i id="armor-bar"></i></div>
+          <div id="status-tags" class="status-tags"></div>
+        </div>
+        <div class="player-tag"><span id="player-agent-dot" class="agent-dot"></span><b id="player-tag-name">PLAYER</b><span id="player-agent-role">DUELIST</span><span id="spike-carry" class="spike-carry hidden">SPIKE CARRIER</span></div>
+      </div>
+
+      <div class="hud-bottom-center">
+        <div id="objective-bar" class="objective-bar hidden"><div class="obj-head"><span id="objective-label">PLANTING SPIKE</span><b id="objective-time">0.0 / 4.0</b></div><div class="obj-track"><i id="objective-fill"></i></div><div class="obj-note" id="objective-note"></div></div>
+        <div id="ability-bar" class="ability-bar"></div>
+        <div id="captions" class="captions"></div>
+      </div>
+
+      <div class="hud-bottom-right">
+        <div class="weapon-panel">
+          <div class="weapon-meta"><span id="weapon-category">SIDEARM</span><span id="ammo-reserve">36</span></div>
+          <div class="weapon-row"><b id="weapon-name">CLASSIC</b><span id="ammo-mag">12</span></div>
+          <div class="slot-row"><span id="slot-primary" class="slot">1 · —</span><span id="slot-secondary" class="slot active">2 · CLASSIC</span><span id="slot-melee" class="slot">3 · KNIFE</span></div>
+          <div class="weapon-hint" id="weapon-hint">B BUY · G DROP/PICKUP · I INSPECT</div>
+        </div>
+      </div>
+
+      <div id="buy-hint" class="buy-hint hidden"><kbd>B</kbd> BUY MENU</div>
+      <div id="spectate-banner" class="spectate-banner hidden"></div>
+      <div id="range-panel" class="range-panel hidden"></div>
+      <div id="dead-overlay" class="dead-overlay hidden"><b>ELIMINATED</b><span id="dead-sub">Spectating teammate...</span></div>
+    </div>
+
+    <!-- ============================== BUY MENU ============================== -->
+    <section id="screen-buy" class="screen overlay-screen buy-screen">
+      <div class="buy-shell">
+        <header class="buy-head"><div><small>BUY PHASE · PRESS B TO CLOSE</small><h2>ARMORY</h2></div><div class="buy-credits"><small>CREDITS</small><b id="buy-credits">$ 0</b></div><button class="btn btn-small btn-ghost" id="buy-close">CLOSE [B]</button></header>
+        <div class="buy-cols">
+          <div class="buy-main">
+            <div id="buy-cats" class="buy-cats"></div>
+            <div id="buy-items" class="buy-items"></div>
+          </div>
+          <aside class="buy-side">
+            <h3>SHIELDS</h3><div id="buy-shields" class="buy-stack"></div>
+            <h3>ABILITIES <small>BASIC CHARGES</small></h3><div id="buy-abilities" class="buy-stack"></div>
+            <div class="buy-tip" id="buy-tip">Heavy Shields absorb 66 % of each hit until their 50 armor is spent.</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SCOREBOARD ============================== -->
+    <section id="screen-scoreboard" class="screen overlay-screen">
+      <div class="sb-shell"><header class="sb-head"><div><small>MATCH INTEL</small><h2 id="sb-title">SCOREBOARD</h2></div><div class="sb-score" id="sb-score">0 — 0</div></header><div id="sb-body" class="sb-body"></div></div>
+    </section>
+
+    <!-- ============================== PLACEMENT ============================== -->
+    <section id="placement-overlay" class="screen overlay-screen">
+      <div class="placement-shell"><header class="placement-head"><div><small>TACTICAL MAP PLACEMENT</small><h2>PLACE SMOKE</h2></div><div id="placement-info" class="placement-info">CLICK TO DEPLOY · RIGHT-CLICK OR ESC TO CANCEL</div></header><div class="placement-mapwrap"><canvas id="placement-canvas" width="900" height="900"></canvas></div></div>
+    </section>
+
+    <!-- ============================== PAUSE ============================== -->
+    <section id="screen-pause" class="screen overlay-screen pause-screen">
+      <div class="pause-shell"><small>SIMULATION PAUSED</small><h2>PAUSED</h2><div class="pause-btns"><button class="btn btn-primary btn-xl" id="pause-resume">RESUME</button><button class="btn btn-ghost" id="pause-settings">SETTINGS</button><button class="btn btn-ghost" id="pause-manual">FIELD MANUAL</button><button class="btn btn-danger" id="pause-abandon">ABANDON MATCH</button></div><p class="pause-note">The simulation is frozen. Rendering continues behind this panel.</p></div>
+    </section>
+
+    <!-- ============================== POST MATCH ============================== -->
+    <section id="screen-post" class="screen overlay-screen post-screen">
+      <div class="post-shell" id="post-shell"></div>
+    </section>
+  </div>
+
+  <div id="sync-badge" class="sync-badge" title="Cloud sync status">LOCAL ONLY</div>
+  <div id="perf-notice" class="perf-notice hidden" role="status"></div>
+  <div id="touch-controls" class="touch-controls hidden" aria-hidden="true">
+    <div class="touch-stick" id="touch-stick"><i></i></div>
+    <button class="touch-btn" id="touch-fire" type="button">FIRE</button>
+    <button class="touch-btn" id="touch-aim" type="button">ADS</button>
+    <button class="touch-btn small" id="touch-jump" type="button">JUMP</button>
+    <button class="touch-btn small" id="touch-reload" type="button">RELOAD</button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

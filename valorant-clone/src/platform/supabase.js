@@ -26,6 +26,7 @@ function getRedirectUrl() {
   const u = new URL(window.location.href);
   u.search = '';
   u.hash = '';
+  // Trailing-slash rule for Supabase Auth redirect allow-lists
   if (!u.pathname.endsWith('/')) u.pathname += '/';
   return u.toString();
 }

@@ -23,7 +23,11 @@ fi
 
 for wav in "${files[@]}"; do
   base="$(basename "$wav" .wav)"
-  "$FFMPEG" -y -hide_banner -loglevel error -i "$wav" -c:a libopus -b:a 32k -vbr on -ac 1 -ar 48000 "$OUT_DIR/${base}.webm"
-  "$FFMPEG" -y -hide_banner -loglevel error -i "$wav" -c:a libmp3lame -b:a 48k -ac 1 -ar 44100 "$OUT_DIR/${base}.mp3"
+  "$FFMPEG" -y -hide_banner -loglevel error -i "$wav" \
+    -c:a libopus -b:a 32k -vbr on -ac 1 -ar 48000 \
+    "$OUT_DIR/${base}.webm"
+  "$FFMPEG" -y -hide_banner -loglevel error -i "$wav" \
+    -c:a libmp3lame -b:a 48k -ac 1 -ar 44100 \
+    "$OUT_DIR/${base}.mp3"
   echo "Converted $base -> .webm + .mp3"
 done

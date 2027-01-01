@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
   "legalTier": "original-metadata-catalog",
-  "socket": { "boneName": "weapon_buddy_socket", "localOffset": [0.048, -0.012, -0.18], "localRotationDeg": [0, 0, 0], "swingDamping": 0.86, "swingStiffness": 18.0, "maxSwingDeg": 32, "gravity": 9.81 },
+  "socket": {
+    "boneName": "weapon_buddy_socket",
+    "localOffset": [0.048, -0.012, -0.18],
+    "localRotationDeg": [0, 0, 0],
+    "swingDamping": 0.86,
+    "swingStiffness": 18.0,
+    "maxSwingDeg": 32,
+    "gravity": 9.81
+  },
   "buddies": [
     { "id": "none", "name": "None", "rarity": "standard", "color": "#475569", "shape": "none" },
     { "id": "tactical-cube", "name": "Tactical Cube", "rarity": "select", "color": "#ff4655", "shape": "cube" },

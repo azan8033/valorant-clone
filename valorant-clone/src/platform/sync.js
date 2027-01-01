@@ -6,7 +6,7 @@ import { isSupabaseConfigured, invokeFunction, ensureAnonymousSession } from './
 const MAX_ATTEMPTS = 8;
 let flushing = false;
 let status = {
-  state: 'offline',
+  state: 'offline', // 'offline' | 'local-only' | 'syncing' | 'synced' | 'error'
   pending: 0,
   lastSyncAt: null,
   lastError: null,

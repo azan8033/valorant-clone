@@ -1,0 +1,48 @@
+{
+  "agents": [
+    {
+      "id": "duelist", "name": "Kestrel", "role": "Duelist", "color": "#ff5f6d",
+      "tagline": "Entry fragger. Creates space and takes the first fight.",
+      "bio": "Fast, self-sufficient and lethal on the move. Kestrel turns a single opening into a won round.",
+      "abilities": {
+        "Q": { "id": "updraft", "name": "Updraft", "type": "Updraft", "slot": "Q", "kind": "basic", "cost": 150, "maxCharges": 2, "startCharges": 1 },
+        "E": { "id": "tailwind", "name": "Tailwind", "type": "Dash", "slot": "E", "kind": "signature", "cost": 0, "maxCharges": 1, "startCharges": 1, "killRecharge": 2, "carryOver": true },
+        "C": { "id": "cloudburst", "name": "Cloudburst", "type": "Smoke Orb", "slot": "C", "kind": "basic", "cost": 200, "maxCharges": 2, "startCharges": 1 },
+        "X": { "id": "bladestorm", "name": "Blade Storm", "type": "Throwing Knives", "slot": "X", "kind": "ultimate", "cost": 7, "maxCharges": 1, "startCharges": 0, "duration": 12 }
+      }
+    },
+    {
+      "id": "controller", "name": "Meridian", "role": "Controller", "color": "#63b3ff",
+      "tagline": "Smoke and zone denial. Cuts sightlines and owns the clock.",
+      "bio": "Meridian places smokes through walls, blinds an entry and drops an orbital strike on the Spike.",
+      "abilities": {
+        "Q": { "id": "paranoia", "name": "Paranoia", "type": "Nearsight", "slot": "Q", "kind": "basic", "cost": 250, "maxCharges": 1, "startCharges": 1 },
+        "E": { "id": "mapsmoke", "name": "Tactical Map Smoke", "type": "Map Smoke", "slot": "E", "kind": "signature", "cost": 0, "maxCharges": 3, "startCharges": 3, "carryOver": true, "smokesPerRound": 3, "duration": 14, "range": 45, "radius": 3.6 },
+        "C": { "id": "stimbeacon", "name": "Stim Beacon", "type": "Stimulation", "slot": "C", "kind": "basic", "cost": 150, "maxCharges": 1, "startCharges": 1 },
+        "X": { "id": "orbital", "name": "Orbital Strike", "type": "Orbital Strike", "slot": "X", "kind": "ultimate", "cost": 7, "maxCharges": 1, "startCharges": 0 }
+      }
+    },
+    {
+      "id": "initiator", "name": "Trace", "role": "Initiator", "color": "#ffd166",
+      "tagline": "Information and flash. Finds the fight before it starts.",
+      "bio": "Trace uses line-of-sight flashes, wall-piercing recon and a stun wave to break every hold.",
+      "abilities": {
+        "Q": { "id": "flashbang", "name": "Flashpoint", "type": "Flashblind", "slot": "Q", "kind": "basic", "cost": 250, "maxCharges": 2, "startCharges": 1 },
+        "E": { "id": "recondart", "name": "Recon Dart", "type": "Recon", "slot": "E", "kind": "signature", "cost": 0, "maxCharges": 1, "startCharges": 1, "carryOver": true, "radius": 14, "duration": 2.5 },
+        "C": { "id": "molotov", "name": "Emberline", "type": "Molotov", "slot": "C", "kind": "basic", "cost": 200, "maxCharges": 1, "startCharges": 1 },
+        "X": { "id": "shockwave", "name": "Resonance Wave", "type": "AOE Stun Wave", "slot": "X", "kind": "ultimate", "cost": 7, "maxCharges": 1, "startCharges": 0 }
+      }
+    },
+    {
+      "id": "sentinel", "name": "Warden", "role": "Sentinel", "color": "#8fd1c4",
+      "tagline": "Anchor and trap. Locks down a site and punishes the flank.",
+      "bio": "Warden wires the site, watches the flank with a camera and suppresses enemy utility.",
+      "abilities": {
+        "Q": { "id": "trapwire", "name": "Trapwire", "type": "Trapwire", "slot": "Q", "kind": "basic", "cost": 200, "maxCharges": 2, "startCharges": 1 },
+        "E": { "id": "cybercage", "name": "Cyber Cage", "type": "Smoke Zone", "slot": "E", "kind": "signature", "cost": 0, "maxCharges": 1, "startCharges": 1, "carryOver": true, "killRecharge": 2 },
+        "C": { "id": "spycam", "name": "Spy Cam", "type": "Recon", "slot": "C", "kind": "basic", "cost": 200, "maxCharges": 1, "startCharges": 1 },
+        "X": { "id": "nullcmd", "name": "NULL Command", "type": "AOE Stun Wave", "slot": "X", "kind": "ultimate", "cost": 7, "maxCharges": 1, "startCharges": 0 }
+      }
+    }
+  ]
+}

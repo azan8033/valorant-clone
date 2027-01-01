@@ -28,23 +28,44 @@ function chunk(type, data) {
 function makeIcon(size) {
   const stride = size * 4 + 1;
   const raw = Buffer.alloc(stride * size);
-  const cx = size / 2, cy = size / 2;
+  const cx = size / 2;
+  const cy = size / 2;
+
   for (let y = 0; y < size; y++) {
     const row = y * stride;
-    raw[row] = 0;
+    raw[row] = 0; // filter none
     const ny = (y / size) * 2 - 1;
     for (let x = 0; x < size; x++) {
       const nx = (x / size) * 2 - 1;
       const dist = Math.hypot(nx, ny);
+      // Dark tactical slate background with subtle radial vignette
       let r = 15 + (1 - Math.min(1, dist)) * 12;
       let g = 25 + (1 - Math.min(1, dist)) * 16;
       let b = 35 + (1 - Math.min(1, dist)) * 18;
-      const ax = Math.abs(nx), ay = Math.abs(ny);
-      if ((ax > 0.86 || ay > 0.86) && ax <= 0.91 && ay <= 0.91) { r = 255; g = 70; b = 85; }
-      const inLeftArm = ny > -0.48 && ny < 0.48 && Math.abs((nx + 0.36) - (ny + 0.48) * 0.42) < 0.11;
-      const inRightArm = ny > -0.48 && ny < 0.24 && Math.abs((nx - 0.36) + (ny + 0.48) * 0.42) < 0.11;
-      if (inLeftArm || inRightArm) { r = 255; g = 70; b = 85; }
-      if (Math.abs(x - cx) + Math.abs(y - cy + size * 0.04) < size * 0.055) { r = 248; g = 245; b = 240; }
+
+      // Rounded frame border
+      const ax = Math.abs(nx);
+      const ay = Math.abs(ny);
+      if ((ax > 0.86 || ay > 0.86) && ax <= 0.91 && ay <= 0.91) {
+        r = 255; g = 70; b = 85;
+      }
+
+      // Stylized angular "V" tactical chevron mark (original geometric emblem)
+      const inLeftArm =
+        ny > -0.48 && ny < 0.48 &&
+        Math.abs((nx + 0.36) - (ny + 0.48) * 0.42) < 0.11;
+      const inRightArm =
+        ny > -0.48 && ny < 0.24 &&
+        Math.abs((nx - 0.36) + (ny + 0.48) * 0.42) < 0.11;
+      if (inLeftArm || inRightArm) {
+        r = 255; g = 70; b = 85;
+      }
+
+      // Center diamond reticle pip
+      if (Math.abs(x - cx) + Math.abs(y - cy + size * 0.04) < size * 0.055) {
+        r = 248; g = 245; b = 240;
+      }
+
       const idx = row + 1 + x * 4;
       raw[idx] = Math.max(0, Math.min(255, Math.round(r)));
       raw[idx + 1] = Math.max(0, Math.min(255, Math.round(g)));
@@ -52,10 +73,23 @@ function makeIcon(size) {
       raw[idx + 3] = 255;
     }
   }
+
   const ihdr = Buffer.alloc(13);
-  ihdr.writeUInt32BE(size, 0); ihdr.writeUInt32BE(size, 4); ihdr[8] = 8; ihdr[9] = 6;
+  ihdr.writeUInt32BE(size, 0);
+  ihdr.writeUInt32BE(size, 4);
+  ihdr[8] = 8; // bit depth
+  ihdr[9] = 6; // RGBA
+  ihdr[10] = 0;
+  ihdr[11] = 0;
+  ihdr[12] = 0;
+
   const sig = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
-  return Buffer.concat([sig, chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
+  return Buffer.concat([
+    sig,
+    chunk('IHDR', ihdr),
+    chunk('IDAT', deflateSync(raw, { level: 9 })),
+    chunk('IEND', Buffer.alloc(0)),
+  ]);
 }
 
 for (const size of [192, 512]) {

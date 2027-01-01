@@ -21,7 +21,7 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 
-# Verification artifacts
+# Verification artifacts (keep scripts, exclude large captures)
 verification/*.png
 verification/report-*.json
 

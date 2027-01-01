@@ -65,6 +65,7 @@ export function getGovernorConfig() {
   return { ...governor, tickRateSteps: [...tickRateSteps] };
 }
 
+// Adaptive governor: keeps a rolling window of frame times, computes p95, applies hysteresis.
 export class AdaptiveGovernor {
   constructor({ initialProfile = null, onChange = () => {} } = {}) {
     const p = initialProfile || detectHardware().profile;
@@ -103,11 +104,13 @@ export class AdaptiveGovernor {
 
     if (now - this.lastChangeAt < (governor.hysteresisMs || 3000)) return null;
 
+    // Degrade render scale if p95 frame time exceeds threshold
     if (p95 > (governor.degradeP95Ms || 22) && this.renderScale > this.minScale) {
       this.renderScale = Math.max(this.minScale, +(this.renderScale - (governor.scaleStep || 0.08)).toFixed(2));
       this.lastChangeAt = now;
       changed.push('renderScale');
     } else if (p95 > (governor.degradeP95Ms || 22)) {
+      // Scale already at minimum: step tick rate down
       const idx = tickRateSteps.indexOf(this.tickRateHz);
       if (idx > 0) {
         this.tickRateHz = tickRateSteps[idx - 1];

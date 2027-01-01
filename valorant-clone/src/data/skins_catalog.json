@@ -10,8 +10,53 @@
     { "id": "exclusive", "label": "Exclusive", "color": "#fb7185", "tier": 5 }
   ],
   "collections": [
-    { "id": "obsidian-line", "name": "Obsidian Line", "edition": "select", "weapons": ["vandal", "phantom", "sheriff", "operator"], "levels": [{ "level": 1, "name": "Base Finish", "vfx": false, "sfx": false, "finisher": false }], "chromas": [{ "id": "default", "name": "Matte Carbon", "primary": "#1f2937", "accent": "#ff4655" }, { "id": "arctic", "name": "Arctic Slate", "primary": "#cbd5e1", "accent": "#38bdf8" }] },
-    { "id": "solstice-arc", "name": "Solstice Arc", "edition": "premium", "weapons": ["vandal", "phantom", "ghost", "operator", "knife"], "levels": [{ "level": 1, "name": "Base Finish", "vfx": false, "sfx": false, "finisher": false }, { "level": 2, "name": "Muzzle VFX", "vfx": true, "sfx": false, "finisher": false }, { "level": 3, "name": "Custom Audio + Inspect", "vfx": true, "sfx": true, "finisher": false }, { "level": 4, "name": "Solar Finisher", "vfx": true, "sfx": true, "finisher": true }], "chromas": [{ "id": "default", "name": "Dawn Gold", "primary": "#3b2314", "accent": "#fbbf24" }, { "id": "cobalt", "name": "Cobalt Eclipse", "primary": "#111827", "accent": "#60a5fa" }, { "id": "crimson", "name": "Crimson Flare", "primary": "#2b0d14", "accent": "#fb7185" }, { "id": "jade", "name": "Jade Horizon", "primary": "#0c2620", "accent": "#34d399" }] },
-    { "id": "monolith-proto", "name": "Monolith Protocol", "edition": "ultra", "weapons": ["vandal", "phantom", "guardian", "sheriff", "operator", "knife"], "levels": [{ "level": 1, "name": "Alloy Chassis", "vfx": false, "sfx": false, "finisher": false }, { "level": 2, "name": "Plasma Tracer", "vfx": true, "sfx": false, "finisher": false }, { "level": 3, "name": "Reactor Reload", "vfx": true, "sfx": true, "finisher": false }, { "level": 4, "name": "Gravity Well Finisher", "vfx": true, "sfx": true, "finisher": true }], "chromas": [{ "id": "default", "name": "Graphite", "primary": "#18181b", "accent": "#a78bfa" }, { "id": "overdrive", "name": "Overdrive Red", "primary": "#1c1917", "accent": "#ef4444" }, { "id": "neon", "name": "Signal Cyan", "primary": "#0f172a", "accent": "#22d3ee" }] }
+    {
+      "id": "obsidian-line",
+      "name": "Obsidian Line",
+      "edition": "select",
+      "weapons": ["vandal", "phantom", "sheriff", "operator"],
+      "levels": [
+        { "level": 1, "name": "Base Finish", "vfx": false, "sfx": false, "finisher": false }
+      ],
+      "chromas": [
+        { "id": "default", "name": "Matte Carbon", "primary": "#1f2937", "accent": "#ff4655" },
+        { "id": "arctic", "name": "Arctic Slate", "primary": "#cbd5e1", "accent": "#38bdf8" }
+      ]
+    },
+    {
+      "id": "solstice-arc",
+      "name": "Solstice Arc",
+      "edition": "premium",
+      "weapons": ["vandal", "phantom", "ghost", "operator", "knife"],
+      "levels": [
+        { "level": 1, "name": "Base Finish", "vfx": false, "sfx": false, "finisher": false },
+        { "level": 2, "name": "Muzzle VFX", "vfx": true, "sfx": false, "finisher": false },
+        { "level": 3, "name": "Custom Audio + Inspect", "vfx": true, "sfx": true, "finisher": false },
+        { "level": 4, "name": "Solar Finisher", "vfx": true, "sfx": true, "finisher": true }
+      ],
+      "chromas": [
+        { "id": "default", "name": "Dawn Gold", "primary": "#3b2314", "accent": "#fbbf24" },
+        { "id": "cobalt", "name": "Cobalt Eclipse", "primary": "#111827", "accent": "#60a5fa" },
+        { "id": "crimson", "name": "Crimson Flare", "primary": "#2b0d14", "accent": "#fb7185" },
+        { "id": "jade", "name": "Jade Horizon", "primary": "#0c2620", "accent": "#34d399" }
+      ]
+    },
+    {
+      "id": "monolith-proto",
+      "name": "Monolith Protocol",
+      "edition": "ultra",
+      "weapons": ["vandal", "phantom", "guardian", "sheriff", "operator", "knife"],
+      "levels": [
+        { "level": 1, "name": "Alloy Chassis", "vfx": false, "sfx": false, "finisher": false },
+        { "level": 2, "name": "Plasma Tracer", "vfx": true, "sfx": false, "finisher": false },
+        { "level": 3, "name": "Reactor Reload", "vfx": true, "sfx": true, "finisher": false },
+        { "level": 4, "name": "Gravity Well Finisher", "vfx": true, "sfx": true, "finisher": true }
+      ],
+      "chromas": [
+        { "id": "default", "name": "Graphite", "primary": "#18181b", "accent": "#a78bfa" },
+        { "id": "overdrive", "name": "Overdrive Red", "primary": "#1c1917", "accent": "#ef4444" },
+        { "id": "neon", "name": "Signal Cyan", "primary": "#0f172a", "accent": "#22d3ee" }
+      ]
+    }
   ]
 }

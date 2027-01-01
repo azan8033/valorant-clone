@@ -1,0 +1,103 @@
+{
+  "modes": [
+    {
+      "id": "unrated", "name": "Unrated", "subtitle": "First to 13", "description": "Standard 5v5 tactical match. Attack or defend, plant the Spike, win 13 rounds. No rank change.",
+      "icon": "13", "teamSize": 5, "playerTeamSize": 5, "enemyTeamSize": 5, "maxRounds": 25, "roundsToWin": 13,
+      "roundTimer": 100, "buyPhase": 15, "spikeTimer": 45, "spikeEnabled": true, "economyEnabled": true,
+      "respawnEnabled": false, "respawnTime": 0, "spawnProtection": 0, "abilityRules": "standard",
+      "startCredits": 800, "overtimeCredits": 5000, "killLimit": 0, "timeLimit": 0, "overtime": true,
+      "sideSwapAfter": 12, "botsOnly": false, "practice": false, "freeBuy": false, "freeLoadout": false,
+      "utility": "Unrated"
+    },
+    {
+      "id": "competitive", "name": "Competitive", "subtitle": "Ranked · First to 13", "description": "Standard 5v5 rules with a rank badge, MMR-scaled bot difficulty and rank change after the match.",
+      "icon": "R", "teamSize": 5, "playerTeamSize": 5, "enemyTeamSize": 5, "maxRounds": 25, "roundsToWin": 13,
+      "roundTimer": 100, "buyPhase": 15, "spikeTimer": 45, "spikeEnabled": true, "economyEnabled": true,
+      "respawnEnabled": false, "respawnTime": 0, "spawnProtection": 0, "abilityRules": "standard",
+      "startCredits": 800, "overtimeCredits": 5000, "killLimit": 0, "timeLimit": 0, "overtime": true,
+      "sideSwapAfter": 12, "botsOnly": false, "practice": false, "freeBuy": false, "freeLoadout": false,
+      "ranked": true, "utility": "Competitive"
+    },
+    {
+      "id": "swiftplay", "name": "Swiftplay", "subtitle": "First to 5", "description": "Short match. First to 5 rounds. Faster economy and shorter buy phase.",
+      "icon": "5", "teamSize": 5, "playerTeamSize": 5, "enemyTeamSize": 5, "maxRounds": 9, "roundsToWin": 5,
+      "roundTimer": 100, "buyPhase": 8, "spikeTimer": 45, "spikeEnabled": true, "economyEnabled": true,
+      "respawnEnabled": false, "respawnTime": 0, "spawnProtection": 0, "abilityRules": "standard",
+      "startCredits": 800, "overtimeCredits": 5000, "killLimit": 0, "timeLimit": 0, "overtime": false,
+      "sideSwapAfter": 4, "botsOnly": false, "practice": false, "freeBuy": false, "freeLoadout": false,
+      "shortEconomy": true, "utility": "Swiftplay"
+    },
+    {
+      "id": "deathmatch", "name": "Deathmatch", "subtitle": "12-player FFA · 30 kills", "description": "Free-for-all. Every player for themselves. First to 30 kills or highest kills at 10:00. 3 s respawn, 2 s spawn protection, free weapon every spawn.",
+      "icon": "FFA", "teamSize": 1, "playerTeamSize": 1, "enemyTeamSize": 11, "maxRounds": 0, "roundsToWin": 0,
+      "roundTimer": 600, "buyPhase": 0, "spikeTimer": 0, "spikeEnabled": false, "economyEnabled": false,
+      "respawnEnabled": true, "respawnTime": 3, "spawnProtection": 2, "abilityRules": "standard",
+      "startCredits": 0, "overtimeCredits": 0, "killLimit": 30, "timeLimit": 600, "overtime": false,
+      "sideSwapAfter": 0, "botsOnly": false, "practice": false, "freeBuy": true, "freeLoadout": true,
+      "ffa": true, "heatmap": true, "utility": "Deathmatch"
+    },
+    {
+      "id": "tdm", "name": "Team Deathmatch", "subtitle": "5v5 · 50 kills", "description": "Two teams, no economy, no Spike. First team to 50 kills or the leader at 10:00. Instant respawn and free buy.",
+      "icon": "TDM", "teamSize": 5, "playerTeamSize": 5, "enemyTeamSize": 5, "maxRounds": 0, "roundsToWin": 0,
+      "roundTimer": 600, "buyPhase": 0, "spikeTimer": 0, "spikeEnabled": false, "economyEnabled": false,
+      "respawnEnabled": true, "respawnTime": 1, "spawnProtection": 2, "abilityRules": "standard",
+      "startCredits": 9000, "overtimeCredits": 9000, "killLimit": 50, "timeLimit": 600, "overtime": false,
+      "sideSwapAfter": 0, "botsOnly": false, "practice": false, "freeBuy": true, "freeLoadout": false,
+      "utility": "TeamDeathmatch"
+    },
+    {
+      "id": "spikerush", "name": "Spike Rush", "subtitle": "First to 4 · 7 rounds", "description": "No economy, no shields. Every round is a full buy with all ability charges. Spike timer is 30 s for the first two rounds. First to 4 wins.",
+      "icon": "SR", "teamSize": 5, "playerTeamSize": 5, "enemyTeamSize": 5, "maxRounds": 7, "roundsToWin": 4,
+      "roundTimer": 90, "buyPhase": 6, "spikeTimer": 45, "spikeEnabled": true, "economyEnabled": false,
+      "respawnEnabled": false, "respawnTime": 0, "spawnProtection": 0, "abilityRules": "all_charges",
+      "startCredits": 0, "overtimeCredits": 0, "killLimit": 0, "timeLimit": 0, "overtime": false,
+      "sideSwapAfter": 3, "botsOnly": false, "practice": false, "freeBuy": false, "freeLoadout": true,
+      "shortSpikeTimerRounds": 2, "shortSpikeTimer": 30, "noShields": true, "utility": "SpikeRush"
+    },
+    {
+      "id": "escalation", "name": "Escalation", "subtitle": "First to 5 · weapon upgrades", "description": "Round-based team elimination. Each kill upgrades your weapon along the ladder. First team to 5 round wins takes the match.",
+      "icon": "ESC", "teamSize": 5, "playerTeamSize": 5, "enemyTeamSize": 5, "maxRounds": 9, "roundsToWin": 5,
+      "roundTimer": 90, "buyPhase": 5, "spikeTimer": 0, "spikeEnabled": false, "economyEnabled": false,
+      "respawnEnabled": false, "respawnTime": 0, "spawnProtection": 0, "abilityRules": "standard",
+      "startCredits": 0, "overtimeCredits": 0, "killLimit": 0, "timeLimit": 0, "overtime": false,
+      "sideSwapAfter": 0, "botsOnly": false, "practice": false, "freeBuy": false, "freeLoadout": true,
+      "weaponLadder": ["classic", "spectre", "bulldog", "guardian", "phantom", "vandal", "operator", "warden"], "utility": "Escalation"
+    },
+    {
+      "id": "replication", "name": "Replication", "subtitle": "5-round mirror match", "description": "All five players on each team play the same agent. Your squad mirrors your agent. Short match, first to 3.",
+      "icon": "REP", "teamSize": 5, "playerTeamSize": 5, "enemyTeamSize": 5, "maxRounds": 5, "roundsToWin": 3,
+      "roundTimer": 100, "buyPhase": 12, "spikeTimer": 45, "spikeEnabled": true, "economyEnabled": true,
+      "respawnEnabled": false, "respawnTime": 0, "spawnProtection": 0, "abilityRules": "standard",
+      "startCredits": 800, "overtimeCredits": 5000, "killLimit": 0, "timeLimit": 0, "overtime": false,
+      "sideSwapAfter": 2, "botsOnly": false, "practice": false, "freeBuy": false, "freeLoadout": false,
+      "mirrorAgent": true, "utility": "Replication"
+    },
+    {
+      "id": "spectate", "name": "Bots-Only Spectate", "subtitle": "10 bots · AI validation", "description": "Five allied bots against five enemy bots. No human player; the camera follows a bot. Use it to inspect AI behaviour and record demos.",
+      "icon": "AI", "teamSize": 5, "playerTeamSize": 5, "enemyTeamSize": 5, "maxRounds": 25, "roundsToWin": 13,
+      "roundTimer": 100, "buyPhase": 8, "spikeTimer": 45, "spikeEnabled": true, "economyEnabled": true,
+      "respawnEnabled": false, "respawnTime": 0, "spawnProtection": 0, "abilityRules": "standard",
+      "startCredits": 800, "overtimeCredits": 5000, "killLimit": 0, "timeLimit": 0, "overtime": true,
+      "sideSwapAfter": 12, "botsOnly": true, "practice": false, "freeBuy": false, "freeLoadout": false,
+      "utility": "BotsOnlySpectate"
+    },
+    {
+      "id": "range", "name": "The Range", "subtitle": "Practice · infinite", "description": "Infinite practice. Target dummies at 5, 10, 20, 30 and 50 m. Recoil spray practice, headshot-only mode, live speed and accuracy telemetry.",
+      "icon": "RNG", "teamSize": 1, "playerTeamSize": 1, "enemyTeamSize": 0, "maxRounds": 0, "roundsToWin": 0,
+      "roundTimer": 0, "buyPhase": 0, "spikeTimer": 0, "spikeEnabled": false, "economyEnabled": false,
+      "respawnEnabled": true, "respawnTime": 1.5, "spawnProtection": 0, "abilityRules": "standard",
+      "startCredits": 0, "overtimeCredits": 0, "killLimit": 0, "timeLimit": 0, "overtime": false,
+      "sideSwapAfter": 0, "botsOnly": false, "practice": true, "freeBuy": true, "freeLoadout": true,
+      "utility": "TheRange"
+    },
+    {
+      "id": "custom", "name": "Custom Match", "subtitle": "Full parameter grid", "description": "Choose map, side, bot difficulty, bots per team, round count, economy multiplier, ability charge multiplier, Spike timer, buy phase and time limit.",
+      "icon": "CUS", "teamSize": 5, "playerTeamSize": 5, "enemyTeamSize": 5, "maxRounds": 25, "roundsToWin": 13,
+      "roundTimer": 100, "buyPhase": 15, "spikeTimer": 45, "spikeEnabled": true, "economyEnabled": true,
+      "respawnEnabled": false, "respawnTime": 0, "spawnProtection": 0, "abilityRules": "standard",
+      "startCredits": 800, "overtimeCredits": 5000, "killLimit": 0, "timeLimit": 0, "overtime": true,
+      "sideSwapAfter": 12, "botsOnly": false, "practice": false, "freeBuy": false, "freeLoadout": false,
+      "utility": "CustomMatch"
+    }
+  ]
+}

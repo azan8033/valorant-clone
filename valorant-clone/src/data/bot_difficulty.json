@@ -1,0 +1,54 @@
+{
+  "tiers": [
+    {
+      "id": 0, "key": "recruit", "name": "Recruit", "label": "Easy", "color": "#7f8c99",
+      "reactionMs": [750, 900], "aimErrorDeg": [3.5, 5.0], "aimSmooth": 0.18, "headshotProb": [0.12, 0.18],
+      "crosshair": "body", "preAimHead": false, "jigglePeekProb": 0.0, "jiggleExposure": [0.0, 0.0], "shoulderPeekProb": 0.0, "wideSwingProb": 0.0,
+      "utilityCastRate": 0.05, "ultUseProb": 0.15, "buyStyle": "pistol", "forceBuyProb": 0.0,
+      "plantRule": "safe", "defuseRule": "clear20m", "comms": "none", "strafeProb": 0.0, "silentWalkProb": 0.0,
+      "counterStrafe": false, "retreatHp": 0, "decisionMs": 600, "burst": [2, 4], "hearingMul": 0.7
+    },
+    {
+      "id": 1, "key": "regular", "name": "Regular", "label": "Normal", "color": "#8fd1c4",
+      "reactionMs": [500, 650], "aimErrorDeg": [2.0, 3.0], "aimSmooth": 0.28, "headshotProb": [0.25, 0.30],
+      "crosshair": "chest", "preAimHead": false, "jigglePeekProb": 0.10, "jiggleExposure": [0.22, 0.3], "shoulderPeekProb": 0.0, "wideSwingProb": 0.0,
+      "utilityCastRate": 0.20, "ultUseProb": 0.4, "buyStyle": "basic", "forceBuyProb": 0.2,
+      "plantRule": "clear", "defuseRule": "backup", "comms": "pings", "strafeProb": 0.4, "silentWalkProb": 0.2,
+      "counterStrafe": false, "retreatHp": 25, "decisionMs": 400, "burst": [3, 5], "hearingMul": 0.9
+    },
+    {
+      "id": 2, "key": "veteran", "name": "Veteran", "label": "Hard", "color": "#63b3ff",
+      "reactionMs": [300, 420], "aimErrorDeg": [0.8, 1.5], "aimSmooth": 0.42, "headshotProb": [0.40, 0.50],
+      "crosshair": "head", "preAimHead": true, "jigglePeekProb": 0.45, "jiggleExposure": [0.2, 0.3], "shoulderPeekProb": 0.25, "wideSwingProb": 0.15,
+      "utilityCastRate": 0.50, "ultUseProb": 0.7, "buyStyle": "team", "forceBuyProb": 0.5,
+      "plantRule": "tactical", "defuseRule": "cover", "comms": "team", "strafeProb": 0.8, "silentWalkProb": 0.5,
+      "counterStrafe": true, "retreatHp": 35, "decisionMs": 250, "burst": [3, 6], "hearingMul": 1.0
+    },
+    {
+      "id": 3, "key": "elite", "name": "Elite", "label": "Nightmare", "color": "#b388ff",
+      "reactionMs": [180, 260], "aimErrorDeg": [0.3, 0.6], "aimSmooth": 0.58, "headshotProb": [0.55, 0.65],
+      "crosshair": "head", "preAimHead": true, "jigglePeekProb": 0.65, "jiggleExposure": [0.2, 0.3], "shoulderPeekProb": 0.4, "wideSwingProb": 0.45,
+      "utilityCastRate": 0.78, "ultUseProb": 0.85, "buyStyle": "team", "forceBuyProb": 0.7,
+      "plantRule": "tactical", "defuseRule": "fake", "comms": "full", "strafeProb": 0.9, "silentWalkProb": 0.7,
+      "counterStrafe": true, "retreatHp": 40, "decisionMs": 150, "burst": [2, 6], "hearingMul": 1.05
+    },
+    {
+      "id": 4, "key": "radiant", "name": "Radiant", "label": "Radiant", "color": "#ffd166",
+      "reactionMs": [120, 180], "aimErrorDeg": [0.1, 0.25], "aimSmooth": 0.72, "headshotProb": [0.70, 0.80],
+      "crosshair": "head", "preAimHead": true, "jigglePeekProb": 0.85, "jiggleExposure": [0.2, 0.3], "shoulderPeekProb": 0.55, "wideSwingProb": 0.7,
+      "utilityCastRate": 0.95, "ultUseProb": 0.95, "buyStyle": "team", "forceBuyProb": 0.85,
+      "plantRule": "tactical", "defuseRule": "fake", "comms": "full", "strafeProb": 1.0, "silentWalkProb": 0.85,
+      "counterStrafe": true, "retreatHp": 40, "decisionMs": 100, "burst": [2, 7], "hearingMul": 1.1
+    },
+    {
+      "id": 5, "key": "ascendant", "name": "Ascendant", "label": "Apex", "color": "#ff5f6d",
+      "reactionMs": [95, 140], "aimErrorDeg": [0.05, 0.12], "aimSmooth": 0.85, "headshotProb": [0.82, 0.92],
+      "crosshair": "head", "preAimHead": true, "jigglePeekProb": 0.95, "jiggleExposure": [0.2, 0.3], "shoulderPeekProb": 0.7, "wideSwingProb": 0.85,
+      "utilityCastRate": 1.0, "ultUseProb": 1.0, "buyStyle": "team", "forceBuyProb": 1.0,
+      "plantRule": "tactical", "defuseRule": "fake", "comms": "full", "strafeProb": 1.0, "silentWalkProb": 0.95,
+      "counterStrafe": true, "retreatHp": 45, "decisionMs": 70, "burst": [2, 8], "hearingMul": 1.15
+    }
+  ],
+  "defaultTier": 2,
+  "skillInterpolation": "Continuous bot_skill in [0,1] linearly interpolates numeric fields between the six anchor tiers 0..5. Non-numeric rules use the nearest lower tier."
+}
