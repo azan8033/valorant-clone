@@ -1,0 +1,35 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.local
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Logs & caches
+*.log
+.cache/
+.vite/
+.vercel/
+.supabase/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# §51 Legal boundary: NEVER commit raw/extracted Riot or donor binary assets
+*.glb
+*.gltf
+*.psk
+*.psa
+*.uasset
+*.uexp
+*.pak
+*.tga
+*.bin
+valorant-clone/public/audio/weapons/*.wav
+valorant-clone/public/maps/ascent.glb
+valorant-clone/verification/*.png
+verification/*.png
